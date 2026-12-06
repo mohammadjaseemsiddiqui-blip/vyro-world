@@ -22,8 +22,8 @@ SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent  # project folder (parent of site/)
 
 BUILD_DATE = "6 Dec 2026"  # all source data is dated 6 Dec 2026
-FOOTER_LINE = ("Live on Cloudflare Pages (free hosting). Built 6 Dec 2026 from "
-               "verified source data. No domain has been purchased yet.")
+FOOTER_LINE = ("Built 6 Dec 2026 from verified source data. "
+               "No domain has been purchased yet.")
 
 # ---------------------------------------------------------------- sources
 def load_json(rel):
@@ -169,7 +169,7 @@ THEME_JS = """<script>
 (function () {
   var root = document.documentElement;
   try {
-    var saved = localStorage.getItem("nx-theme");
+    var saved = localStorage.getItem("vyro-theme");
     if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
     else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) root.setAttribute("data-theme", "dark");
   } catch (e) {}
@@ -177,7 +177,7 @@ THEME_JS = """<script>
   if (btn) btn.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
-    try { localStorage.setItem("nx-theme", next); } catch (e) {}
+    try { localStorage.setItem("vyro-theme", next); } catch (e) {}
   });
 })();
 </script>"""
@@ -267,13 +267,13 @@ def shell(title, desc, current, body, depth=""):
 </html>
 """
 
-def section_head(heading, note, hid):
-    return (f"<div class=\"section-head\"><h2 id=\"{hid}\">{esc(heading)}</h2>"
+def section_head(heading, note, hid, level=2):
+    return (f"<div class=\"section-head\"><h{level} id=\"{hid}\">{esc(heading)}</h{level}>"
             f"<p>{esc(note)}</p></div>")
 
-def page_section(sec_id, heading, note, inner):
+def page_section(sec_id, heading, note, inner, level=2):
     return (f"<section class=\"section\" id=\"{sec_id}\" aria-labelledby=\"{sec_id}H\">"
-            f"<div class=\"wrap\">{section_head(heading, note, sec_id + 'H')}{inner}</div></section>")
+            f"<div class=\"wrap\">{section_head(heading, note, sec_id + 'H', level)}{inner}</div></section>")
 
 # ---------------------------------------------------------------- markdown
 def md_inline(text):
@@ -408,7 +408,7 @@ def build_shopping():
              f"and the price you pay is the store checkout price.</p>")
     sections = [page_section("shopping", "Shopping — Digital Products",
                              "All 24 products, grouped by store. Prices carry their verification badge.",
-                             intro)]
+                             intro, 1)]
     for store in order:
         cards = "".join(product_card(p) for p in by_store[store])
         sections.append(page_section(
@@ -463,7 +463,7 @@ def build_games():
              f"shown — none are verified. Embed status is UNVERIFIED for all {len(itch)} itch.io "
              f"games, so there are no in-page itch.io players; each game links out to its itch.io page.</p>")
     body = "\n".join([
-        page_section("games", "Games", "21 games — 19 free on itch.io, 2 originals that play here.", intro),
+        page_section("games", "Games", "21 games — 19 free on itch.io, 2 originals that play here.", intro, 1),
         page_section("itch", f"itch.io Games — {len(itch)}",
                      "Free browser games. Real covers from the catalogue; a game with no cover would show a placeholder.",
                      f"<div class=\"grid cols-3\">{''.join(cards)}</div>"),
@@ -520,7 +520,7 @@ def build_news():
 </script>"""
     body = page_section("news", "News",
                         f"Latest {len(shown)} of {len(NEWS_ITEMS)} feed items. Filter by category.",
-                        intro + controls + f"<div class=\"grid cols-3\">{''.join(cards)}</div>") + js
+                        intro + controls + f"<div class=\"grid cols-3\">{''.join(cards)}</div>", 1) + js
     return shell("News", "Latest headlines from verified public RSS feeds — every story links to its original publisher.",
                  "news.html", body)
 
@@ -565,7 +565,7 @@ def build_media():
 </script>"""
     body = page_section("media", "VYRO Media",
                         f"{len(VIDEOS)} verified Shorts — official YouTube embeds only.",
-                        intro + controls + f"<div class=\"grid cols-3\">{''.join(cards)}</div>") + js
+                        intro + controls + f"<div class=\"grid cols-3\">{''.join(cards)}</div>", 1) + js
     return shell("VYRO Media", "37 verified Shorts from Muhammad Jaseem Siddiqui on YouTube — official embeds only.",
                  "media.html", body)
 
@@ -581,7 +581,7 @@ def build_directory():
              f"pricing page linked for each tool. {esc(AI_DIR.get('coverage_gap', ''))}</p>")
     sections = [page_section("directory", "AI Directory",
                              f"{len(TOOLS)} tools, official URLs checked 6 Dec 2026. No HR-specific tool verified yet.",
-                             intro)]
+                             intro, 1)]
     for cat in order:
         cards = []
         for t in by_cat[cat]:
@@ -624,7 +624,7 @@ def build_utilities():
              "internet (they use the free public services named on each card); the rest work offline.</p>")
     body = page_section("utilities", "Free Utilities",
                         "5 free tools — no signup, no cost, no accounts.",
-                        intro + f"<div class=\"grid cols-3\">{''.join(cards)}</div>")
+                        intro + f"<div class=\"grid cols-3\">{''.join(cards)}</div>", 1)
     return shell("Free Utilities", "Five free tools: QR code generator, percentage calculator, currency converter, invoice generator, resume builder.",
                  "utilities.html", body)
 
@@ -666,7 +666,7 @@ def build_events():
              f"never presented as confirmed.</p><h3>What each status means</h3>" + legend)
     body = page_section("events", "Events",
                         f"{len(EVENTS_LIST)} events with their verification status shown.",
-                        intro + f"<div class=\"grid cols-3\">{''.join(rows)}</div>")
+                        intro + f"<div class=\"grid cols-3\">{''.join(rows)}</div>", 1)
     return shell("Events", "65 events with verification status — verified, fixed, 1-source, lunar-expected or expected (TBA).",
                  "events.html", body)
 
@@ -693,7 +693,7 @@ def build_trust():
              "No fact on these pages about traffic, users, revenue, awards or partnerships is verified — none is claimed.</p>")
     body = page_section("trust", "Trust & Legal — Drafts",
                         "11 draft pages. DRAFT + legal review required on every page.",
-                        intro + f"<div class=\"grid cols-3\">{''.join(items)}</div>")
+                        intro + f"<div class=\"grid cols-3\">{''.join(items)}</div>", 1)
     return shell("Trust & Legal", "11 draft trust and legal pages — not for publication until legal review.",
                  "trust.html", body)
 
@@ -905,8 +905,16 @@ def subpage_shell(html, depth, current):
         f"</div></footer>")
     html = html.replace('<html lang="en">', '<html lang="en" data-theme="light">', 1)
     html = html.replace("<style>", f"<link rel=\"icon\" href=\"{depth}favicon.ico\" sizes=\"any\">\n<link rel=\"icon\" type=\"image/svg+xml\" href=\"{depth}favicon.svg\">\n<link rel=\"stylesheet\" href=\"{depth}css/main.css\">\n<style>", 1)
-    html = html.replace("<body>", "<body>\n" + header, 1)
-    html = html.replace("</body>", footer + "\n</body>", 1)
+    # QA F3 fix (6 Dec 2026): every sub-page gets the skip link + <main id="main">.
+    # Pages with their own <main> (the 2 original games) keep it and gain the id;
+    # pages without one (the 5 utilities) get the wrapper around their content.
+    # No theme toggle here by design: sub-pages use fixed dark tool styling, so
+    # a toggle that changes nothing visible would be a dummy control.
+    has_main = "<main" in html
+    html = html.replace("<body>", "<body>\n<a class=\"skip-link\" href=\"#main\">Skip to main content</a>\n" + header + ("" if has_main else "\n<main id=\"main\">"), 1)
+    if has_main:
+        html = html.replace("<main>", '<main id="main">', 1)
+    html = html.replace("</body>", ("" if has_main else "</main>") + footer + "\n</body>", 1)
     return html
 
 def copy_assets():
@@ -958,35 +966,35 @@ CSS_ADDITIONS = """
 [data-theme="dark"] .brand img.logo-light { display: none; }
 [data-theme="light"] .brand img.logo-dark { display: none; }
 .brand img { height: 40px; width: auto; }
-.price { font-size: var(--fs-lg); font-weight: 800; color: var(--nx-ink); margin: 0 0 var(--sp-2); }
-.was-price { font-size: var(--fs-sm); font-weight: 400; color: var(--nx-ink-3); text-decoration: line-through; }
-.badge-verified { background: var(--nx-success); color: #fff; }
-.badge-unverified { background: var(--nx-surface-2); color: var(--nx-ink-2); border: 1px dashed var(--nx-danger); }
-.badge-fixed { background: var(--nx-violet); color: #fff; }
-.badge-warn { background: var(--nx-amber); color: #14162b; }
+.price { font-size: var(--fs-lg); font-weight: 800; color: var(--vyro-ink); margin: 0 0 var(--sp-2); }
+.was-price { font-size: var(--fs-sm); font-weight: 400; color: var(--vyro-ink-3); text-decoration: line-through; }
+.badge-verified { background: var(--vyro-success); color: #fff; }
+.badge-unverified { background: var(--vyro-surface-2); color: var(--vyro-ink-2); border: 1px dashed var(--vyro-danger); }
+.badge-fixed { background: var(--vyro-violet); color: #fff; }
+.badge-warn { background: var(--vyro-amber); color: #14162b; }
 .product-thumb { flex-direction: column; gap: var(--sp-1); }
 .product-thumb span:first-child { font-size: var(--fs-2xl); }
 .store-badge { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: rgb(255 255 255 / 0.25); padding: 0.1rem 0.5rem; border-radius: 999px; }
 .cover-img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); margin-bottom: var(--sp-3); }
 .video-card iframe { width: 100%; aspect-ratio: 9/16; border: 0; border-radius: var(--radius-md); display: block; margin-bottom: var(--sp-3); }
 .filter-row { display: flex; gap: var(--sp-2); flex-wrap: wrap; margin-bottom: var(--sp-3); }
-.filter-btn { padding: var(--sp-1) var(--sp-3); border-radius: 999px; border: 1px solid var(--nx-border); background: var(--nx-surface); color: var(--nx-ink-2); cursor: pointer; font-size: var(--fs-sm); font-weight: 600; }
-.filter-btn[aria-pressed="true"] { background: var(--nx-violet); color: #fff; border-color: var(--nx-violet); }
+.filter-btn { padding: var(--sp-1) var(--sp-3); border-radius: 999px; border: 1px solid var(--vyro-border); background: var(--vyro-surface); color: var(--vyro-ink-2); cursor: pointer; font-size: var(--fs-sm); font-weight: 600; }
+.filter-btn[aria-pressed="true"] { background: var(--vyro-violet); color: #fff; border-color: var(--vyro-violet); }
 .trust-body h2 { font-size: var(--fs-xl); margin-top: var(--sp-6); }
 .trust-body h3 { font-size: var(--fs-lg); margin-top: var(--sp-5); }
-.trust-body blockquote { background: var(--nx-surface-2); border-left: 4px solid var(--nx-amber); margin: var(--sp-4) 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--radius-sm); }
+.trust-body blockquote { background: var(--vyro-surface-2); border-left: 4px solid var(--vyro-amber); margin: var(--sp-4) 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--radius-sm); }
 .trust-body blockquote p { margin: 0; }
-.news-card h3 a, .card h3 a { color: var(--nx-ink); text-decoration: none; }
-.news-card h3 a:hover, .card h3 a:hover { color: var(--nx-accent-text); text-decoration: underline; }
+.news-card h3 a, .card h3 a { color: var(--vyro-ink); text-decoration: none; }
+.news-card h3 a:hover, .card h3 a:hover { color: var(--vyro-accent-text); text-decoration: underline; }
 .visually-hidden { position: absolute; left: -9999px; }
 """
 
 CSS_TABLE_ADDITIONS = """
 /* --- Stage 2 table styles (integration build, 6 Dec 2026) --- */
 .trust-body table { width: 100%; border-collapse: collapse; margin: var(--sp-4) 0; font-size: var(--fs-sm); }
-.trust-body th, .trust-body td { border: 1px solid var(--nx-border); padding: var(--sp-2) var(--sp-3); text-align: left; vertical-align: top; }
-.trust-body thead th { background: var(--nx-surface-2); color: var(--nx-ink); font-weight: 700; }
-.trust-body tbody tr:nth-child(even) td { background: var(--nx-surface-2); }
+.trust-body th, .trust-body td { border: 1px solid var(--vyro-border); padding: var(--sp-2) var(--sp-3); text-align: left; vertical-align: top; }
+.trust-body thead th { background: var(--vyro-surface-2); color: var(--vyro-ink); font-weight: 700; }
+.trust-body tbody tr:nth-child(even) td { background: var(--vyro-surface-2); }
 """
 
 def extend_css():
