@@ -142,7 +142,7 @@
       </div>
     </div>
     <div class="footer-base">
-      <p>© 2026 VYRO WORLD — Live on Cloudflare Pages (free hosting). Built 6 Dec 2026 from verified source data. No domain has been purchased yet.</p>
+      <p>© 2026 VYRO WORLD — Built 6 Dec 2026 from verified source data. No domain has been purchased yet.</p>
     </div>
   </div>
 </footer>
@@ -150,7 +150,7 @@
 (function () {
   var root = document.documentElement;
   try {
-    var saved = localStorage.getItem("nx-theme");
+    var saved = localStorage.getItem("vyro-theme");
     if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
     else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) root.setAttribute("data-theme", "dark");
   } catch (e) {}
@@ -158,7 +158,7 @@
   if (btn) btn.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
-    try { localStorage.setItem("nx-theme", next); } catch (e) {}
+    try { localStorage.setItem("vyro-theme", next); } catch (e) {}
   });
 })();
 </script>
