@@ -32,7 +32,7 @@
   </div>
 </nav>
 <main id="main">
-<section class="section" id="events" aria-labelledby="eventsH"><div class="wrap"><div class="section-head"><h2 id="eventsH">Events</h2><p>65 events with their verification status shown.</p></div><p>65 events. Verified: 28 · Fixed dates: 16 · 1 source: 8 · Lunar-expected: 3 · Expected (TBA): 10. An EXPECTED or TBA event is a planning watch item only — never presented as confirmed.</p><h3>What each status means</h3><ul><li><strong>EXPECTED — TBA:</strong> Date NOT announced by the organiser yet. Shown only as a planning watch item; never present as confirmed.</li><li><strong>FIXED DATE:</strong> Fixed Gregorian-calendar date (weekday checked with `date -d`).</li><li><strong>LUNAR — EXPECTED:</strong> Lunar-calendar date: calculated/announced forecast, can move ±1 day on local moon sighting.</li><li><strong>VERIFIED:</strong> Date confirmed by the organiser&#x27;s own site or by two or more independent reliable sources (checked 6 Dec 2026).</li><li><strong>1 SOURCE:</strong> Date from one reliable secondary source only — re-check on the organiser&#x27;s site before planning spend.</li></ul><div class="grid cols-3"><article class="card" data-searchable>
+<section class="section" id="events" aria-labelledby="eventsH"><div class="wrap"><div class="section-head"><h1 id="eventsH">Events</h1><p>65 events with their verification status shown.</p></div><p>65 events. Verified: 28 · Fixed dates: 16 · 1 source: 8 · Lunar-expected: 3 · Expected (TBA): 10. An EXPECTED or TBA event is a planning watch item only — never presented as confirmed.</p><h3>What each status means</h3><ul><li><strong>EXPECTED — TBA:</strong> Date NOT announced by the organiser yet. Shown only as a planning watch item; never present as confirmed.</li><li><strong>FIXED DATE:</strong> Fixed Gregorian-calendar date (weekday checked with `date -d`).</li><li><strong>LUNAR — EXPECTED:</strong> Lunar-calendar date: calculated/announced forecast, can move ±1 day on local moon sighting.</li><li><strong>VERIFIED:</strong> Date confirmed by the organiser&#x27;s own site or by two or more independent reliable sources (checked 6 Dec 2026).</li><li><strong>1 SOURCE:</strong> Date from one reliable secondary source only — re-check on the organiser&#x27;s site before planning spend.</li></ul><div class="grid cols-3"><article class="card" data-searchable>
 <h3>AWS re:Invent 2027</h3>
 <p class="meta">Date TBA — expected Late Nov / early Dec 2027 · Las Vegas, USA · technology · US</p>
 <p><span class="badge badge-unverified">EXPECTED — TBA</span></p>
@@ -395,7 +395,7 @@
       </div>
     </div>
     <div class="footer-base">
-      <p>© 2026 VYRO WORLD — Live on Cloudflare Pages (free hosting). Built 6 Dec 2026 from verified source data. No domain has been purchased yet.</p>
+      <p>© 2026 VYRO WORLD — Built 6 Dec 2026 from verified source data. No domain has been purchased yet.</p>
     </div>
   </div>
 </footer>
@@ -403,7 +403,7 @@
 (function () {
   var root = document.documentElement;
   try {
-    var saved = localStorage.getItem("nx-theme");
+    var saved = localStorage.getItem("vyro-theme");
     if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
     else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) root.setAttribute("data-theme", "dark");
   } catch (e) {}
@@ -411,7 +411,7 @@
   if (btn) btn.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
-    try { localStorage.setItem("nx-theme", next); } catch (e) {}
+    try { localStorage.setItem("vyro-theme", next); } catch (e) {}
   });
 })();
 </script>
