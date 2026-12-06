@@ -22,9 +22,8 @@ SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent  # project folder (parent of site/)
 
 BUILD_DATE = "6 Dec 2026"  # all source data is dated 6 Dec 2026
-FOOTER_LINE = ("Local build, not a live site. Built 6 Dec 2026 from "
-               "verified source data. Nothing here is published, and no domain has "
-               "been purchased.")
+FOOTER_LINE = ("Live on Cloudflare Pages (free hosting). Built 6 Dec 2026 from "
+               "verified source data. No domain has been purchased yet.")
 
 # ---------------------------------------------------------------- sources
 def load_json(rel):
@@ -228,7 +227,7 @@ def shell(title, desc, current, body, depth=""):
     <div class="footer-grid">
       <div>
         <h3>VYRO WORLD</h3>
-        <p>Free-first platform — games, media, AI, shopping, news, utilities &amp; events. Local build, not a live site.</p>
+        <p>Free-first platform — games, media, AI, shopping, news, utilities &amp; events.</p>
       </div>
       <div>
         <h3>Explore</h3>
@@ -836,7 +835,7 @@ def build_homepage():
 <section class="hero" aria-labelledby="heroTitle">
   <div class="wrap">
     <h1 id="heroTitle">One world for games, media, AI, software, shopping &amp; learning.</h1>
-    <p>Free-first. {esc(hero_counts)}. Local build — not a live site. Everything below is real data from the verified sources, dated 6 Dec 2026; anything still placeholder is labelled PLACEHOLDER.</p>
+    <p>Free-first. {esc(hero_counts)}. YOUR WORLD. UNLIMITED POSSIBILITIES. Everything below is real data from the verified sources, dated 6 Dec 2026; anything still placeholder is labelled PLACEHOLDER.</p>
     <form class="searchbar" role="search" id="searchForm" aria-label="Search this page">
       <label for="q" class="visually-hidden" style="position:absolute;left:-9999px">Search the cards on this page</label>
       <input type="search" id="q" name="q" placeholder="Search games, products, videos, news, tools…" autocomplete="off">
@@ -877,7 +876,7 @@ def build_homepage():
 <p class="note">Subscriber and view counts are not stated — none are verified. No other social accounts are linked yet.</p>"""),
     ]) + search_js
     return shell("VYRO WORLD — Free Games, Products, Videos, News & AI Tools",
-                 "VYRO WORLD is a free-first platform: play browser games, discover digital products, watch videos, read the news and use free AI tools — no account needed to browse. Local build, not a live site.",
+                 "VYRO WORLD is a free-first platform: play browser games, discover digital products, watch videos, read the news and use free AI tools — no account needed to browse.",
                  "index.html", body)
 
 # ---------------------------------------------------------------- assets
