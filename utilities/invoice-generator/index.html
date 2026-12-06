@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Invoice Generator | VYRO WORLD Utilities</title>
+<meta name="description" content="Free invoice generator: add items, tax, totals, print or save as PDF. Client-side only, nothing uploaded.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../css/main.css">
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:760px;margin:0 auto;padding:24px;background:#0e1420;color:#eef0f6}a{color:#7cc4ff}input{padding:9px;margin:4px 2px;border-radius:8px;border:1px solid #4a5470;background:#1a2236;color:#fff;box-sizing:border-box}button{padding:10px 16px;border-radius:8px;border:0;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;margin:4px 2px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #4a5470;padding:8px;text-align:left}th{background:#182038}.tot{font-size:18px;font-weight:700}.note{font-size:13px;color:#8b96ad}@media print{body{background:#fff;color:#000}button,a,.noprint{display:none}input,table,th,td{border-color:#999;color:#000;background:#fff}}</style></head>
+<body>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../../index.html" aria-label="VYRO WORLD — home"><img class="logo-light" src="../../img/logo.svg" alt="" width="40" height="40"><img class="logo-dark" src="../../img/logo-dark.svg" alt="" width="40" height="40"><span>VYRO<small>WORLD</small></span></a><div class="header-actions"><span class="visitor-note">Browsing as <strong>Visitor</strong> — no account needed</span></div></div></header><nav class="global-nav" aria-label="Global"><div class="wrap"><ul><li><a href="../../index.html">Home</a></li><li><a href="../../shopping.html">Shopping</a></li><li><a href="../../games.html">Games</a></li><li><a href="../../news.html">News</a></li><li><a href="../../media.html">VYRO Media</a></li><li><a href="../../directory.html">AI Directory</a></li><li><a href="../../utilities.html" aria-current="page">Utilities</a></li><li><a href="../../events.html">Events</a></li><li><a href="../../trust.html">Trust</a></li></ul></div></nav><h1>Invoice Generator</h1>
+<p><label>From (your name/business) <input id="from" style="width:100%" value=""></label>
+<label>Bill to <input id="to" style="width:100%" value=""></label>
+<label>Invoice # <input id="inv" value="INV-001"></label>
+<label>Date <input id="date" type="date" value="2026-12-06"></label></p>
+<table><thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<button onclick="addRow()">+ Add item</button>
+<p><label>Tax % <input id="tax" type="number" value="0" min="0" step="any" style="width:80px"></label></p>
+<p class="tot">Subtotal: <span id="sub">0.00</span> · Tax: <span id="taxAmt">0.00</span> · <span>Total: <span id="tot">0.00</span></span></p>
+<button onclick="window.print()">Print / Save as PDF</button>
+<p><a href="../../utilities.html">← All free utilities</a></p>
+<p class="note">100% client-side — your invoice data never leaves your device. Print or save as PDF from your browser. Currency shown as plain numbers; add your currency symbol in the description if needed.</p>
+<script>
+function addRow(d,q,p){var tr=document.createElement('tr');
+tr.innerHTML='<td><input class="d" value="'+(d||'')+'" placeholder="Item description" style="width:100%"></td><td><input class="q" type="number" value="'+(q||1)+'" min="0" step="any" style="width:70px"></td><td><input class="p" type="number" value="'+(p||0)+'" min="0" step="any" style="width:100px"></td><td class="amt">0.00</td><td><button onclick="this.closest(\'tr\').remove();recalc()">✕</button></td>';
+tr.querySelectorAll('input').forEach(function(i){i.oninput=recalc;});
+document.getElementById('rows').appendChild(tr);recalc();}
+function recalc(){var sub=0;document.querySelectorAll('#rows tr').forEach(function(tr){var q=parseFloat(tr.querySelector('.q').value)||0,p=parseFloat(tr.querySelector('.p').value)||0,a=q*p;tr.querySelector('.amt').textContent=a.toFixed(2);sub+=a;});
+var tax=(parseFloat(document.getElementById('tax').value)||0)/100*sub;
+document.getElementById('sub').textContent=sub.toFixed(2);document.getElementById('taxAmt').textContent=tax.toFixed(2);document.getElementById('tot').textContent=(sub+tax).toFixed(2);}
+document.getElementById('tax').oninput=recalc;
+addRow('Digital product — example',2,25);addRow('Design service — example',1,50);
+</script><footer class="site-footer"><div class="wrap"><p>© 2026 VYRO WORLD — Local build, not a live site. Built 6 Dec 2026 from verified source data. Nothing here is published, and no domain has been purchased.</p></div></footer>
+</body></html>

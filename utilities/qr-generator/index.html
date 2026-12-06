@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free QR Code Generator | VYRO WORLD Utilities</title>
+<meta name="description" content="Free QR code generator. Type text or a URL, get a QR code image. No signup, no data stored.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../css/main.css">
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:640px;margin:0 auto;padding:24px;background:#0e1420;color:#eef0f6}a{color:#7cc4ff}input,select{width:100%;padding:10px;margin:6px 0 12px;border-radius:8px;border:1px solid #4a5470;background:#1a2236;color:#fff;box-sizing:border-box}button{padding:11px 20px;border-radius:8px;border:0;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}#out{text-align:center;margin-top:16px}#out img{background:#fff;padding:12px;border-radius:8px;max-width:100%}.note{font-size:13px;color:#8b96ad}</style></head>
+<body>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../../index.html" aria-label="VYRO WORLD — home"><img class="logo-light" src="../../img/logo.svg" alt="" width="40" height="40"><img class="logo-dark" src="../../img/logo-dark.svg" alt="" width="40" height="40"><span>VYRO<small>WORLD</small></span></a><div class="header-actions"><span class="visitor-note">Browsing as <strong>Visitor</strong> — no account needed</span></div></div></header><nav class="global-nav" aria-label="Global"><div class="wrap"><ul><li><a href="../../index.html">Home</a></li><li><a href="../../shopping.html">Shopping</a></li><li><a href="../../games.html">Games</a></li><li><a href="../../news.html">News</a></li><li><a href="../../media.html">VYRO Media</a></li><li><a href="../../directory.html">AI Directory</a></li><li><a href="../../utilities.html" aria-current="page">Utilities</a></li><li><a href="../../events.html">Events</a></li><li><a href="../../trust.html">Trust</a></li></ul></div></nav><h1>QR Code Generator</h1><p>Free, no signup. Your text never leaves your browser except to the QR image service (api.qrserver.com) that draws the code.</p>
+<label for="text">Text or URL</label><input id="text" type="text" value="https://www.youtube.com/@muhammadjaseemsiddiqui" placeholder="Type text or a URL…">
+<label for="size">Size</label><select id="size"><option value="200x200">200 × 200</option><option value="300x300" selected>300 × 300</option><option value="500x500">500 × 500</option></select>
+<button id="go">Generate QR code</button>
+<div id="out"><p class="note">Your QR code will appear here.</p></div>
+<p><a href="../../utilities.html">← All free utilities</a></p>
+<p class="note">QR image rendered by the free public api.qrserver.com service (no key, no account). Requires internet. If it is unreachable, the image will not load — your text is not stored anywhere.</p>
+<script>
+function qrUrl(t,s){return "https://api.qrserver.com/v1/create-qr-code/?size="+s+"&data="+encodeURIComponent(t);}
+document.getElementById('go').onclick=function(){
+  var t=document.getElementById('text').value.trim();
+  if(!t){document.getElementById('out').innerHTML='<p>Please type some text first.</p>';return;}
+  var s=document.getElementById('size').value, u=qrUrl(t,s);
+  document.getElementById('out').innerHTML='<img src="'+u+'" alt="QR code for '+t.replace(/"/g,'')+'" width="300"><p><a href="'+u+'" download="qr-code.png">Download QR code (opens image)</a></p>';
+};
+document.getElementById('go').click();
+</script><footer class="site-footer"><div class="wrap"><p>© 2026 VYRO WORLD — Local build, not a live site. Built 6 Dec 2026 from verified source data. Nothing here is published, and no domain has been purchased.</p></div></footer>
+</body></html>

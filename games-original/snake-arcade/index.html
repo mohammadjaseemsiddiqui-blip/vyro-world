@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snake Arcade — VYRO WORLD</title>
+<meta name="description" content="Original VYRO WORLD game: classic snake — eat, grow, don't crash. Keyboard or touch controls. Free, no download, no account.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../css/main.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#0d1117;color:#e8edf3;line-height:1.5}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:0 0 4px}
+p{color:#9aa7b8}
+.hud{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.hud strong{color:#fff}
+button{padding:10px 16px;border-radius:8px;border:1px solid #2a3648;background:#7c5cff;color:#fff;font-size:1rem;cursor:pointer;touch-action:manipulation}
+button.ghost{background:transparent;color:#e8edf3}
+canvas{display:block;width:100%;max-width:520px;aspect-ratio:1;background:#161d27;border:1px solid #2a3648;border-radius:12px;margin:8px auto;touch-action:none}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,52px);gap:6px;justify-content:center;margin:12px auto}
+.pad button{padding:0;font-size:1.2rem}
+.pad .up{grid-column:2;grid-row:1}.pad .left{grid-column:1;grid-row:2}.pad .down{grid-column:2;grid-row:2}.pad .right{grid-column:3;grid-row:2}
+#message{margin-top:10px;font-size:1.1rem;color:#bbf7d0;min-height:1.5em;text-align:center}
+a{color:#a78bfa}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../../index.html" aria-label="VYRO WORLD — home"><img class="logo-light" src="../../img/logo.svg" alt="" width="40" height="40"><img class="logo-dark" src="../../img/logo-dark.svg" alt="" width="40" height="40"><span>VYRO<small>WORLD</small></span></a><div class="header-actions"><span class="visitor-note">Browsing as <strong>Visitor</strong> — no account needed</span></div></div></header><nav class="global-nav" aria-label="Global"><div class="wrap"><ul><li><a href="../../index.html">Home</a></li><li><a href="../../shopping.html">Shopping</a></li><li><a href="../../games.html" aria-current="page">Games</a></li><li><a href="../../news.html">News</a></li><li><a href="../../media.html">VYRO Media</a></li><li><a href="../../directory.html">AI Directory</a></li><li><a href="../../utilities.html">Utilities</a></li><li><a href="../../events.html">Events</a></li><li><a href="../../trust.html">Trust</a></li></ul></div></nav>
+<main>
+  <p><a href="../../games.html">← All games</a> · <a href="../memory-match/index.html">Play Memory Match →</a></p>
+  <h1>🐍 Snake Arcade</h1>
+  <p>The classic snake: eat the food, grow longer, don't hit the wall or your own tail. Original VYRO WORLD game — built from scratch, no download, no account.</p>
+  <div class="hud" role="status">
+    <span>Score: <strong id="score">0</strong></span>
+    <span>High score: <strong id="high">0</strong></span>
+    <span>Length: <strong id="len">3</strong></span>
+    <button id="start" type="button">▶ Start</button>
+    <button id="pause" type="button" class="ghost">⏸ Pause</button>
+  </div>
+  <canvas id="game" width="520" height="520" aria-label="Snake game board"></canvas>
+  <div class="pad" aria-label="Touch controls">
+    <button type="button" class="up" data-dir="up" aria-label="Move up">⬆</button>
+    <button type="button" class="left" data-dir="left" aria-label="Move left">⬅</button>
+    <button type="button" class="down" data-dir="down" aria-label="Move down">⬇</button>
+    <button type="button" class="right" data-dir="right" aria-label="Move right">➡</button>
+  </div>
+  <p id="message" aria-live="polite">Press Start, then steer with arrow keys / WASD, swipe, or the buttons above.</p>
+  <h2>How to play</h2>
+  <p>Eat the red food to score 10 points and grow. The snake speeds up slightly as you eat. Hitting a wall or your own tail ends the game. Your high score is saved on this device only.</p>
+</main>
+<script>
+(function(){
+"use strict";
+var canvas = document.getElementById("game"), ctx = canvas.getContext("2d");
+var scoreEl = document.getElementById("score"), highEl = document.getElementById("high"),
+    lenEl = document.getElementById("len"), msgEl = document.getElementById("message");
+var CELL = 20, GRID = 26; // 520 / 20
+var snake, dir, nextDir, food, score, high = 0, timer = null, running = false, paused = false, speed = 150;
+try { high = parseInt(localStorage.getItem("brand-best-snake-arcade") || "0", 10) || 0; } catch(e){}
+highEl.textContent = String(high);
+
+function placeFood(){
+  var p;
+  do { p = {x: Math.floor(Math.random()*GRID), y: Math.floor(Math.random()*GRID)}; }
+  while (snake.some(function(s){ return s.x === p.x && s.y === p.y; }));
+  return p;
+}
+function reset(){
+  snake = [{x:13,y:13},{x:12,y:13},{x:11,y:13}];
+  dir = {x:1,y:0}; nextDir = dir; score = 0; speed = 150;
+  food = placeFood();
+  scoreEl.textContent = "0"; lenEl.textContent = "3";
+}
+function draw(){
+  ctx.fillStyle = "#161d27"; ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "#ef4444";
+  ctx.fillRect(food.x*CELL+3, food.y*CELL+3, CELL-6, CELL-6);
+  snake.forEach(function(s, i){
+    ctx.fillStyle = i === 0 ? "#22c55e" : "#16a34a";
+    ctx.fillRect(s.x*CELL+1, s.y*CELL+1, CELL-2, CELL-2);
+  });
+}
+function step(){
+  dir = nextDir;
+  var head = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
+  if (head.x < 0 || head.y < 0 || head.x >= GRID || head.y >= GRID ||
+      snake.some(function(s){ return s.x === head.x && s.y === head.y; })){
+    gameOver(); return;
+  }
+  snake.unshift(head);
+  if (head.x === food.x && head.y === food.y){
+    score += 10; scoreEl.textContent = String(score); lenEl.textContent = String(snake.length);
+    food = placeFood();
+    if (speed > 70){ speed -= 4; restartLoop(); }
+  } else {
+    snake.pop();
+  }
+  draw();
+}
+function restartLoop(){
+  if (timer) clearInterval(timer);
+  timer = setInterval(step, speed);
+}
+function start(){
+  reset(); running = true; paused = false;
+  msgEl.textContent = "Good luck! Eat the red squares.";
+  document.getElementById("start").textContent = "↻ Restart";
+  draw(); restartLoop();
+}
+function gameOver(){
+  running = false; clearInterval(timer); timer = null;
+  var isBest = false;
+  if (score > high){
+    high = score; isBest = true;
+    try {
+      localStorage.setItem("brand-best-snake-arcade", String(high));
+      localStorage.setItem("brand-best-snake-arcade-display", String(high) + " points");
+    } catch(e){}
+    highEl.textContent = String(high);
+  }
+  msgEl.textContent = "💥 Game over! Score: " + score + (isBest ? " — new high score on this device!" : " — high score: " + high + ".");
+}
+function setDir(d){
+  var dirs = {up:{x:0,y:-1}, down:{x:0,y:1}, left:{x:-1,y:0}, right:{x:1,y:0}};
+  var nd = dirs[d]; if (!nd) return;
+  if (nd.x === -dir.x && nd.y === -dir.y) return; // no reversing into yourself
+  nextDir = nd;
+}
+document.getElementById("start").addEventListener("click", start);
+document.getElementById("pause").addEventListener("click", function(){
+  if (!running) return;
+  paused = !paused;
+  if (paused){ clearInterval(timer); timer = null; msgEl.textContent = "⏸ Paused — press Pause again to resume."; }
+  else { msgEl.textContent = ""; restartLoop(); }
+});
+document.addEventListener("keydown", function(e){
+  var k = e.key.toLowerCase();
+  var map = {arrowup:"up", w:"up", arrowdown:"down", s:"down", arrowleft:"left", a:"left", arrowright:"right", d:"right"};
+  if (map[k]){ e.preventDefault(); if (running && !paused) setDir(map[k]); }
+  if (k === " " || k === "enter"){ if (!running) start(); }
+});
+document.querySelectorAll(".pad button").forEach(function(b){
+  b.addEventListener("click", function(){ if (running && !paused) setDir(b.dataset.dir); });
+});
+var tx = 0, ty = 0;
+canvas.addEventListener("touchstart", function(e){ var t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY; e.preventDefault(); }, {passive:false});
+canvas.addEventListener("touchend", function(e){
+  var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+  if (running && !paused) setDir(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up"));
+  e.preventDefault();
+}, {passive:false});
+reset(); draw();
+})();
+</script>
+<footer class="site-footer"><div class="wrap"><p>© 2026 VYRO WORLD — Local build, not a live site. Built 6 Dec 2026 from verified source data. Nothing here is published, and no domain has been purchased.</p></div></footer>
+</body>
+</html>

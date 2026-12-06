@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Currency Converter | VYRO WORLD Utilities</title>
+<meta name="description" content="Free currency converter using live free exchange rates (open.er-api.com, no key). Falls back to dated static rates if the live feed is unreachable.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../css/main.css">
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:640px;margin:0 auto;padding:24px;background:#0e1420;color:#eef0f6}a{color:#7cc4ff}input,select{width:100%;padding:10px;margin:6px 0 12px;border-radius:8px;border:1px solid #4a5470;background:#1a2236;color:#fff;box-sizing:border-box}button{padding:11px 20px;border-radius:8px;border:0;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}.res{font-size:24px;font-weight:700;color:#7cc4ff}.note{font-size:13px;color:#8b96ad}</style></head>
+<body>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../../index.html" aria-label="VYRO WORLD — home"><img class="logo-light" src="../../img/logo.svg" alt="" width="40" height="40"><img class="logo-dark" src="../../img/logo-dark.svg" alt="" width="40" height="40"><span>VYRO<small>WORLD</small></span></a><div class="header-actions"><span class="visitor-note">Browsing as <strong>Visitor</strong> — no account needed</span></div></div></header><nav class="global-nav" aria-label="Global"><div class="wrap"><ul><li><a href="../../index.html">Home</a></li><li><a href="../../shopping.html">Shopping</a></li><li><a href="../../games.html">Games</a></li><li><a href="../../news.html">News</a></li><li><a href="../../media.html">VYRO Media</a></li><li><a href="../../directory.html">AI Directory</a></li><li><a href="../../utilities.html" aria-current="page">Utilities</a></li><li><a href="../../events.html">Events</a></li><li><a href="../../trust.html">Trust</a></li></ul></div></nav><h1>Currency Converter</h1><p id="src">Rates: loading live rates…</p>
+<label>Amount <input id="amt" type="number" value="100" min="0" step="any"></label>
+<label>From <select id="from"><option>USD</option><option>EUR</option><option>GBP</option><option>PKR</option><option>AED</option><option>SAR</option><option>INR</option><option>CAD</option><option>AUD</option></select></label>
+<label>To <select id="to"><option>PKR</option><option>USD</option><option>EUR</option><option>GBP</option><option>AED</option><option>SAR</option><option>INR</option><option>CAD</option><option>AUD</option></select></label>
+<button id="go">Convert</button><p class="res" id="res"></p>
+<p><a href="../../utilities.html">← All free utilities</a></p>
+<p class="note">Live rates: free keyless API open.er-api.com (ExchangeRate-API free endpoint), base USD, updated daily. If the live feed is unreachable, the page falls back to static rates captured 6 Dec 2026 from the same source and says so clearly — those fallback rates are labelled with their date and are NOT live.</p>
+<script>
+var FALLBACK={date:"2026-12-06",base:"USD",rates:{USD:1,EUR:0.9239,GBP:0.7708,PKR:276.1604,AED:3.6725,SAR:3.75,INR:93.0982,CAD:1.4229,AUD:1.5193}};
+var RATES=null, LIVE=false;
+function render(){
+  var amt=parseFloat(document.getElementById('amt').value);
+  var f=document.getElementById('from').value, t=document.getElementById('to').value;
+  if(isNaN(amt)||!RATES||!RATES[f]||!RATES[t]){document.getElementById('res').textContent='Enter an amount.';return;}
+  var usd=amt/RATES[f], out=usd*RATES[t];
+  document.getElementById('res').textContent=amt.toLocaleString('en-US')+' '+f+' = '+out.toLocaleString('en-US',{maximumFractionDigits:2})+' '+t;
+}
+fetch('https://open.er-api.com/v6/latest/USD').then(function(r){return r.json();}).then(function(j){
+  if(j&&j.result==='success'&&j.rates){RATES=j.rates;LIVE=true;
+    document.getElementById('src').textContent='Rates: LIVE from open.er-api.com — last update '+j.time_last_update_utc+'.';
+  } else { throw new Error('bad response'); }
+}).catch(function(){
+  RATES=FALLBACK.rates;
+  document.getElementById('src').textContent='Rates: OFFLINE FALLBACK — static rates from '+FALLBACK.date+' (source: open.er-api.com). Not live — check the live rate before using for real money.';
+}).finally(function(){ render(); });
+document.getElementById('go').onclick=render;
+['amt','from','to'].forEach(function(id){document.getElementById(id).oninput=render;});
+</script><footer class="site-footer"><div class="wrap"><p>© 2026 VYRO WORLD — Local build, not a live site. Built 6 Dec 2026 from verified source data. Nothing here is published, and no domain has been purchased.</p></div></footer>
+</body></html>
